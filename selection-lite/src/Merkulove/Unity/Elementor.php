@@ -4,7 +4,7 @@
  * Carefully selected Elementor addons bundle, for building the most awesome websites
  *
  * @encoding        UTF-8
- * @version         1.17
+ * @version         1.18
  * @copyright       (C) 2018-2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3
  * @contributors    merkulove, vladcherviakov, phoenixmkua, podolianochka, viktorialev01
@@ -63,85 +63,74 @@ final class Elementor {
      *
      * @return void
      **/
-	public function register_widgets() {
+	public function register_widgets( $widgets_manager = null ) {
 
-		/** Load and register Elementor widgets. */
+		if ( ! $widgets_manager instanceof \Elementor\Widgets_Manager ) {
+			$widgets_manager = \Elementor\Plugin::instance()->widgets_manager;
+		}
+
+		/** Load our Elementor widgets. */
 		$path = Plugin::get_path() . 'src/Merkulove/SelectionLite/Elementor/widgets/';
 
+		$widgets = [];
 		foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $path ) ) as $filename ) {
 
-			if ( substr( $filename, -4 ) === '.php' ) {
+			if ( substr( $filename, -4 ) !== '.php' ) { continue; }
 
-				/** @noinspection PhpIncludeInspection */
-				require_once $filename;
+			/** @noinspection PhpIncludeInspection */
+			require_once $filename;
 
-				/** Prepare class name from file. */
-				$widget_class = $filename->getBasename( '.php' );
-				$widget_class = str_replace( '.', '_', $widget_class );
+			/** Prepare class name from file and add Namespace. */
+			$widget_class = 'Merkulove\SelectionLite\\' . str_replace( '.', '_', $filename->getBasename( '.php' ) );
 
-				/** Add Namespace. */
-                $widget_class = 'Merkulove\SelectionLite\\' . $widget_class;
+			if ( ! class_exists( $widget_class ) ) { continue; }
 
-                /** Instantiate widget and register it in Elementor. */
-                \Elementor\Plugin::instance()->widgets_manager->register( new $widget_class() );
-
-			}
+			$widgets[] = new $widget_class();
 
 		}
 
-        /** Sort our widgets inside Category. */
-        $this->sort_widgets();
+		/** Sort our widgets by mdp_order, then by name, for a stable order. */
+		$widgets = $this->sort_widgets( $widgets );
+
+		/** Register our widgets in Elementor. */
+		foreach ( $widgets as $widget ) {
+			$widgets_manager->register( $widget );
+		}
 
 	}
 
-    /**
-     * Sort our widgets inside Category.
-     *
-     * @access public
-     * @since 1.0
-     *
-     * @return void
-     **/
-	private function sort_widgets() {
+	/**
+	 * Sort our widgets by mdp_order.
+	 *
+	 * Only the plugin's own widgets are sorted. Widgets of Elementor and other
+	 * plugins are left untouched: re-creating them without their constructor
+	 * arguments breaks some of them (e.g. Elementor promotion widgets).
+	 *
+	 * @access private
+	 * @since 1.18
+	 *
+	 * @param \Elementor\Widget_Base[] $widgets
+	 *
+	 * @return \Elementor\Widget_Base[]
+	 **/
+	private function sort_widgets( array $widgets ) {
 
-	    /** Get Widget Manager. */
-        $widgets_manager = \Elementor\Plugin::instance()->widgets_manager;
+		usort( $widgets, function ( $a, $b ) {
 
-        /** Retrieve all registered widgets. */
-        $widget_types = $widgets_manager->get_widget_types();
+			$order_a = property_exists( $a, 'mdp_order' ) ? (int) $a->mdp_order : 0;
+			$order_b = property_exists( $b, 'mdp_order' ) ? (int) $b->mdp_order : 0;
 
-        /** Collection of widget classes and initialisation order. */
-        $new_order = [];
+			if ( $order_a !== $order_b ) {
+				return $order_a <=> $order_b;
+			}
 
-        foreach ( $widget_types as $key => $widget_type ) {
+			return strcmp( $a->get_name(), $b->get_name() );
 
-            /** Get widget class name. */
-            $widget_class = get_class( $widget_type );
+		} );
 
-            /** Skip this widget, it cause warning on reinitialisation */
-            if ( 'Elementor\Widget_WordPress' === $widget_class ) { continue; }
+		return $widgets;
 
-            /** Get widget order. */
-            /** @noinspection PhpPossiblePolymorphicInvocationInspection */
-            $order = property_exists( $widget_type, 'mdp_order' ) ? $widget_type->mdp_order : 0;
-
-            /** Remember class and order. */
-            $new_order[$widget_class] = $order;
-
-            /** Unregister all widgets. */
-            $widgets_manager->unregister( $key );
-
-        }
-
-        /** Sort widgets by mdp_order. */
-        asort( $new_order );
-
-        /** Instantiate widgets in correct order. */
-        foreach ( $new_order as $class => $o ) {
-            $widgets_manager->register( new $class );
-        }
-
-    }
+	}
 
 	/**
 	 * Main Elementor Instance.

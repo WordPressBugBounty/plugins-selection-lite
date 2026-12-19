@@ -3,7 +3,7 @@
  * Selection Lite
  *
  * @encoding        UTF-8
- * @version         1.17
+ * @version         1.18
  * @copyright       (C) 2018-2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3
  * @contributors    merkulove, vladcherviakov, phoenixmkua, podolianochka, viktorialev01
@@ -14,7 +14,7 @@
  * Plugin Name: Selection Lite
  * Plugin URI: https://1.envato.market/selection
  * Description: Carefully selected Elementor addons bundle, for building the most awesome websites
- * Version: 1.17
+ * Version: 1.18
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Merkulove
@@ -22,7 +22,6 @@
  * License: GPLv3
  * Text Domain: selection-lite
  * Domain Path: /languages
- * Tested up to: 7.0
  **/
 
 namespace Merkulove;

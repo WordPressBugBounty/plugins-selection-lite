@@ -5,7 +5,7 @@
  * Carefully selected Elementor addons bundle, for building the most awesome websites
  *
  * @encoding        UTF-8
- * @version         1.17
+ * @version         1.18
  * @copyright       (C) 2018-2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3
  * @contributors    merkulove, vladcherviakov, phoenixmkua, podolianochka, viktorialev01
@@ -220,16 +220,26 @@ class buttoner_elementor extends Widget_Base {
 			]
 		);
 
+		/** Default background colors, so the default white text is readable. */
+		$default_backgrounds = [
+			'normal' => '#69727D',
+			'hover'  => '#515962',
+		];
+
 		/** Background. */
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'     => $key . '_background',
-				'label'    => esc_html__( 'Background', 'selection-lite' ),
-				'types'    => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .mdp-buttoner-link' . $pseudo_class,
-			]
-		);
+		$background_args = [
+			'name'     => $key . '_background',
+			'label'    => esc_html__( 'Background', 'selection-lite' ),
+			'types'    => [ 'classic', 'gradient' ],
+			'selector' => '{{WRAPPER}} .mdp-buttoner-link' . $pseudo_class,
+		];
+		if ( isset( $default_backgrounds[ $key ] ) ) {
+			$background_args['fields_options'] = [
+				'background' => [ 'default' => 'classic' ],
+				'color'      => [ 'default' => $default_backgrounds[ $key ] ],
+			];
+		}
+		$this->add_group_control( Group_Control_Background::get_type(), $background_args );
 
 		/** Border. */
 		$this->add_group_control(

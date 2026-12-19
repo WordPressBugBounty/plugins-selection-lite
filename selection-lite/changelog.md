@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.18** – 13 December 2026
+* Improved plugin compatibility with WordPress 7.2
+* Replaced deprecated jQuery event shorthand in the admin settings script (jQuery 4 readiness)
+* Fixed conflicts with Elementor 4.x and third-party widgets: the plugin no longer unregisters and re-creates other plugins' widgets when sorting its own
+* Button: Fixed default style with white text on a white background
+
 #### **1.17** – 5 July 2026
 * Improved plugin compatibility with WordPress 7.0
 * Replaced deprecated Elementor widget registration hooks and methods

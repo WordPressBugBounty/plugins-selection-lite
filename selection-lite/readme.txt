@@ -3,9 +3,9 @@ Contributors: merkulove, vladcherviakov, phoenixmkua, podolianochka, viktorialev
 Donate link: https://1.envato.market/selection
 Tags: elementor, header and footer, templates, selection, pack
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17
+Stable tag: 1.18
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,7 +34,7 @@ For tutorials visit our [Online Documentation](https://docs.merkulov.design/sele
 * Included pot file for quick translation on any language
 * Perfect for RTL direction
 * Fast and smooth installing
-* Tested and compatible up to WordPress 6+
+* Tested and compatible up to WordPress 7.2
 * All major browsers supported Chrome, Firefox, Safari, Opera, and Edge
 * Easy to use and customize with modern User Interface
 * Installation Guide and detailed Users Manual
@@ -102,6 +102,13 @@ According to the Envato rules, all products with a regular license can be used o
 You will have full access to the entire library of widgets and templates. The library is updated with new widgets and templates every month. In addition, you will get access to regular updates and new features.
 
 == Changelog ==
+
+= 1.18 = 13 December 2026
+
+* Improved plugin compatibility with WordPress 7.2
+* Replaced deprecated jQuery event shorthand in the admin settings script (jQuery 4 readiness)
+* Fixed conflicts with Elementor 4.x and third-party widgets: the plugin no longer unregisters and re-creates other plugins' widgets when sorting its own
+* Button: Fixed default style with white text on a white background
 
 = 1.17 = 5 July 2026
 
